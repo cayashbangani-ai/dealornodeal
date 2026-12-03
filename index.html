@@ -11,9 +11,9 @@ button{background:var(--g);color:#000;font-weight:600;cursor:pointer}button:disa
 .of{background:var(--r);padding:2px 10px;border-radius:12px}
 .pn{background:#0006;border:1px solid var(--g);border-radius:12px;padding:12px;margin:10px}
 .bd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding-top:8px}
-.c{position:relative;aspect-ratio:4/3;background:linear-gradient(#c47a22,#7a4510);border:2px solid var(--g);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.4s;font-size:clamp(10px,1.2vw,17px);line-height:1.1}
+.c{position:relative;aspect-ratio:4/3;background:linear-gradient(#c47a22,#7a4510);border:2px solid var(--g);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.4s;font-size:clamp(11px,1.3vw,18px);line-height:1.1}
 .c::before{content:'';position:absolute;top:-8px;width:32%;height:8px;border:2px solid var(--g);border-bottom:0;border-radius:6px 6px 0 0}
-.c b{font-size:1.7em}.c i{font-style:normal;font-size:.75em}
+.c b{font-size:1.6em}.c i{font-style:normal;font-size:.95em;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
 .c[data-a]:not([data-a=""]){cursor:pointer}.c[data-a]:not([data-a=""]):hover{filter:brightness(1.3)}
 .c.mine{background:linear-gradient(#ffe27a,#b8860b);color:#000;transform:translateY(-8px) scale(1.06);box-shadow:0 10px 16px #000}
 .c.op{background:#222;border-color:#555;color:#bbb;filter:grayscale(1);transform:scale(.92)}
@@ -25,14 +25,15 @@ button{background:var(--g);color:#000;font-weight:600;cursor:pointer}button:disa
 .sl{display:grid;grid-template-columns:1fr 210px}
 .lad div{display:flex;justify-content:space-between;padding:4px 10px;background:var(--m);border-left:5px solid var(--g);margin:3px 0;font-weight:600}.lad .x{text-decoration:line-through;opacity:.35;border-color:#666}
 .tv{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}.own{display:flex;gap:8px}.own>div:first-child{flex:1}.own .lad{width:150px;font-size:.8em}
-.opp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-content:start}.opp .c{font-size:9px}
+.opp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-content:start}.opp .c{font-size:10px}.opp .c i{font-size:.9em}
 .ov{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center;padding:20px}
 .ov h1{font-size:clamp(40px,10vw,120px);animation:zm .6s}.ov.bad h1{color:var(--r);animation:zm .6s,sh .5s .6s}
 @keyframes zm{from{transform:scale(0)}}@keyframes sh{25%{transform:translateX(-20px)}75%{transform:translateX(20px)}}
 .cf{position:fixed;top:-20px;font-size:28px;animation:fall 3s linear forwards;z-index:10}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--r);padding:10px 20px;border-radius:20px;z-index:20}
 .card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#0008;border:1px solid var(--g);border-radius:8px;padding:8px;margin:6px 0}
-@media(max-width:800px){.tv,.sl{grid-template-columns:1fr}.own .lad{width:120px}}
+@media(max-width:800px){.tv,.sl{grid-template-columns:1fr}.own{flex-direction:column}.own .lad{width:auto}.c{font-size:11px}}
+.ov.fl{animation:bg 1s infinite}.ov.fl h1{animation:zm .6s,bl .8s infinite}@keyframes bg{50%{background:#7a1535f2}}@keyframes bl{50%{opacity:.25;transform:scale(1.08)}}
 </style></head><body><div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -41,14 +42,17 @@ button{background:var(--g);color:#000;font-weight:600;cursor:pointer}button:disa
 const FB={apiKey:"AIzaSyBGvhD7sWYx774cjL8cAn7K7onxO-JEEI0",authDomain:"bollywood-bazaar.firebaseapp.com",projectId:"bollywood-bazaar",appId:"1:716220195726:web:13ca6d83a2deeb9a78fadf"};
 firebase.initializeApp(FB);
 const db=firebase.firestore(),pub=db.doc('suitcase/pub'),sec=db.doc('suitcase/sec'),DEL=()=>firebase.firestore.FieldValue.delete();
-let P={phase:'lobby'},S={lay:{},log:[]},role=(location.hash||'').slice(1),me=sessionStorage.me===undefined?undefined:+sessionStorage.me,sel=[],swn=0,swm=0,selT=0,seen=0,lob=0,sndOn=1,pg=0,ac,key='';
-const A=document.getElementById('app'),$=i=>document.getElementById(i),fmt=n=>'₹'+(+n).toLocaleString('en-IN');
+let P={phase:'lobby'},S={lay:{},log:[]},role=(location.hash||'').slice(1),me=sessionStorage.me===undefined?undefined:+sessionStorage.me,sel=[],swn=0,swm=0,selT=0,seen=0,lob=0,sndOn=1,pg=0,ac,key='',offK=null;
+const A=document.getElementById('app'),$=i=>document.getElementById(i),fmt=n=>'₹'+(+n).toLocaleString('en-IN'),fc=n=>'₹'+(n>=1e7?+(n/1e7).toFixed(2)+'Cr':n>=1e5?+(n/1e5).toFixed(2)+'L':n>=1e3?+(n/1e3).toFixed(1)+'K':n);
 const up=o=>pub.update(o),lg=(t,a,d)=>sec.update({log:firebase.firestore.FieldValue.arrayUnion([Date.now(),t,a,d].join('|'))}).catch(()=>{});
 const toast=m=>{let d=document.createElement('div');d.className='ts';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2800)};
 const sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-// ---- sound: uses sounds/drum.mp3, open.mp3, win.mp3, lose.mp3 if present, else synthesised ----
+// ---- sound: uses sounds/drum, case, amount, win, lose, ring, deal, nodeal (.mp3) if present, else synthesised ----
 const tone=(f,t,d,ty='sine')=>{ac=ac||new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)};
-const SY={drum:()=>{for(let i=0;i<14;i++)tone(120,i*.1,.08,'square')},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3)),lose:()=>[400,300,200].forEach((f,i)=>tone(f,i*.2,.4,'sawtooth')),open:()=>tone(300,0,.15,'triangle')};
+const sw2=(a,b,t,d,ty='triangle')=>{ac=ac||new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)};
+const SY={drum:()=>{for(let i=0;i<14;i++)tone(120,i*.1,.08,'square')},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3)),lose:()=>[400,300,200].forEach((f,i)=>tone(f,i*.2,.4,'sawtooth')),
+case:()=>{tone(900,0,.04,'square');tone(600,.06,.04,'square');sw2(200,700,.12,.4)},amount:()=>{tone(880,0,.5);tone(1320,.12,.6);tone(1760,.25,.5)},
+ring:()=>[0,.5,1,1.5].forEach(t=>{tone(440,t,.4);tone(480,t,.4)}),deal:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.35));tone(2093,.6,.6)},nodeal:()=>{tone(150,0,.6,'sawtooth');tone(110,0,.6,'square')}};
 const snd=k=>{if(!sndOn)return;new Audio('sounds/'+k+'.mp3').play().catch(()=>SY[k]&&SY[k]())};
 // ---- helpers ----
 const left=i=>{let a=[...(P.amts||[])];Object.values(((P.opened||{})[i])||{}).forEach(v=>{let k=a.indexOf(v);if(k>=0)a.splice(k,1)});return a};
@@ -56,20 +60,23 @@ const lad=i=>{let r=i>=0?left(i):[...(P.amts||[])];return '<div class="lad">'+[.
 const st=i=>{let d=(P.dealt||{})[i],f=(P.fin||{})[i],s=((P.sub||{})[i]||{}).st;return d!==undefined?'🤝 DEAL '+fmt(d):f!==undefined?'🏆 '+fmt(f):s=='submitted'?'📩 awaiting host':s=='approved'?'✅ approved':P.turn==i?'🎯 playing':''};
 const cs=(i,o={})=>{let op=(P.opened||{})[i]||{},m=(P.mine||{})[i],s=(P.sub||{})[i]||{},la=P.last||{},h='';
 for(let n=1;n<=11;n++){let c='c',t='';
- if(op[n]!==undefined){c+=' op';t=fmt(op[n]);if(la.t==i&&la.no==n&&Date.now()-la.ts<4000)c+=' pop'}
+ if(op[n]!==undefined){c+=' op';t=(o.mini?fc:fmt)(op[n]);if(la.t==i&&la.no==n&&Date.now()-la.ts<4000)c+=' pop'}
  else{if(m==n){c+=' mine';t='MY CASE'}if(o.host&&S.lay[i])t=(m==n?'MINE ':'')+fmt(S.lay[i][n-1])}
  if(o.sel&&sel.includes(n))c+=' sel';if(o.sel&&swn==n)c+=' sw';
  if(o.host&&s.st=='approved'&&op[n]===undefined&&((s.el||[]).includes(n)||(s.sw&&s.old==n)))c+=' elig';
  h+=`<div class="${c}" data-a="${o.a||''}" data-i="${i}" data-n="${n}"><b>${n}</b><i>${t}</i></div>`}
 return `<div class="bd">${h}</div>`};
 const hdr=()=>`${P.banner?`<img class="bn" src="${P.banner}">`:''}<div class="tb"><b>🧳 Suitcase Showdown</b><span>${P.phase=='play'?`Round ${P.round}/${P.rounds} · eliminate ${P.k}`:P.phase=='pick'?'Choose your suitcase':P.phase=='end'?'Final reveal':'Waiting'}</span>${P.offer?`<span class="of">📞 Banker → ${P.teams[P.offer.t]}: ${fmt(P.offer.amt)} ${P.offer.st=='open'?'(deciding…)':P.offer.st=='deal'?'DEAL!':'NO DEAL'}</span>`:''}<span>${navigator.onLine?'':'⚠ reconnecting…'}</span><button data-a="snd">🔊</button></div>`;
+const done=i=>{let s=(P.sub||{})[i],op=(P.opened||{})[i]||{};return !!s&&s.st=='approved'&&[...(s.el||[]),...(s.sw?[s.old]:[])].every(n=>op[n]!==undefined)},fin2=i=>(P.dealt||{})[i]!==undefined||done(i),roundDone=()=>P.teams.every((_,x)=>fin2(x));
+const offOv=()=>{let o=P.offer;if(!o||o.st!='open')return '';return role=='team'&&o.t==me?`<div class="ov fl"><h2>📞 The Banker calls</h2><h1>${fmt(o.amt)}</h1><p><button data-a="deal">DEAL</button> <button class="bad" data-a="nodeal">NO DEAL</button></p></div>`:role=='screen'?`<div class="ov fl"><h2>📞 Banker → ${P.teams[o.t]}</h2><h1>${fmt(o.amt)}</h1><h2>Deal or No Deal?</h2></div>`:''};
 const fx=l=>{let bad=l.amt>=[...P.amts][5],d=document.createElement('div');d.className='ov '+(bad?'bad':'');d.innerHTML=`<p>${P.teams[l.t]} · Suitcase ${l.no}</p><h1>${fmt(l.amt)}</h1><h2>${bad?'💔 GONE! A big one is out':'🎉 Safe! A small one is gone'}</h2>`;document.body.append(d);
-if(role!='host')snd('open'),setTimeout(()=>snd(bad?'lose':'win'),500);
+if(role!='host'){snd('case');setTimeout(()=>snd('amount'),450);setTimeout(()=>snd(bad?'lose':'win'),1100)}
 if(!bad)for(let i=0;i<40;i++){let c=document.createElement('span');c.className='cf';c.textContent=['🎉','✨','🪙','🎊'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*1.5+'s';document.body.append(c);setTimeout(()=>c.remove(),5000)}
 setTimeout(()=>d.remove(),3800)};
 // ---- views ----
 function render(){
- if(P.last&&P.last.ts>seen){seen=P.last.ts;if(Date.now()-P.last.ts<6000)fx(P.last)}
+ if(P.last&&P.last.ts>seen){seen=P.last.ts;if(Date.now()-P.last.ts<6000&&!(role=='host'&&window.busy))fx(P.last)}
+ let ok=P.offer?P.offer.ts+P.offer.st:'';if(offK===null)offK=ok;else if(ok!=offK){offK=ok;let o=P.offer;if(o&&(role=='screen'||(role=='team'&&o.t==me)))snd(o.st=='open'?'ring':o.st=='deal'?'deal':'nodeal')}
  if(role=='host'){if(sessionStorage.ok!='1')return A.innerHTML=`<div class="pn"><h2>Host login</h2><input id="e" placeholder="Email"><input id="pw" type="password" placeholder="Passcode"><button data-a="login">Enter</button></div>`;
   if(P.phase=='lobby'){if(!lob){lob=1;lobR()}else if($('pv'))$('pv').src=P.banner||''}else{lob=0;hostR()}}
  else if(role=='screen')screenR();else if(role=='team')teamR();
@@ -78,25 +85,25 @@ function lobR(){A.innerHTML=`<div class="pn"><h2>Game setup</h2><p>Team names (o
 <p>The 11 amounts in ₹ (separate with spaces, e.g. 1 100 1000 …). They lock once the game starts:</p><input id="am" style="width:100%"><p>Number of rounds: <input id="rn" type="number" min="1" value="5" style="width:80px"></p>
 <p>Show banner (jpg, png, webp…): <input type="file" accept="image/*" onchange="bn(this.files[0])"></p><img id="pv" class="bn" src="${P.banner||''}" style="max-height:120px"><p><button data-a="start">Start game</button></p></div>`}
 const bn=f=>{if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,900/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pub.set({banner:c.toDataURL('image/jpeg',.75)},{merge:true})};im.src=r.result};r.readAsDataURL(f)};
-function hostR(){let T=P.teams,sub=P.sub||{},mine=P.mine||{},i=selT<T.length?selT:0,allP=T.every((_,x)=>mine[x]!==undefined),o=P.offer;
+function hostR(){let T=P.teams,sub=P.sub||{},mine=P.mine||{},i=selT<T.length?selT:0,allP=T.every((_,x)=>mine[x]!==undefined),o=P.offer,rd=roundDone(),pend=T.filter((_,x)=>!fin2(x)).join(', ');
  A.innerHTML=hdr()+`<div class="pn"><b>Turn order (tap to give a team the turn):</b><br>${T.map((n,x)=>`<button class="${P.turn==x?'on':''}" data-a="turn" data-i="${x}">${n} ${(P.dealt||{})[x]!==undefined?'🤝':sub[x]?(sub[x].st=='approved'?'✅':'📩'):mine[x]?'🧳':''}</button>`).join('')}<br>
-${P.phase=='pick'?`<button data-a="nr" ${allP?'':'disabled'}>Start Round 1</button>`:P.phase=='play'?`<button data-a="nr">${P.round>=P.rounds?'Go to final reveal':'Next round ▶'}</button>`:''}</div>
+${P.phase=='pick'?`<button data-a="nr" ${allP?'':'disabled'}>Start Round 1</button>`:P.phase=='play'?`<button data-a="nr" ${P.round>=P.rounds&&!rd?'disabled':''}>${P.round>=P.rounds?'Go to final reveal':'Next round ▶'}</button>${P.round>=P.rounds&&!rd?`<br>⏳ Final reveal unlocks after every active team finishes: ${pend}`:''}`:''}</div>
 ${T.map((n,x)=>sub[x]&&sub[x].st=='submitted'?`<div class="card"><span>📩 <b>${n}</b> eliminates #${sub[x].el.join(', #')||'—'}${sub[x].sw?` · swaps docked #${sub[x].old} → #${sub[x].sw}`:''}</span><span><button data-a="ap" data-i="${x}">Approve…</button><button class="bad" data-a="rt" data-i="${x}">Return for changes</button></span></div>`:'').join('')}
 <div class="pn"><h3>Reveal board (your eyes only)</h3><select onchange="selT=+this.value;render()">${T.map((n,x)=>`<option value="${x}" ${x==i?'selected':''}>${n}</option>`)}</select>
-<span> Green outline = approved, tap to open. Anything else stays locked.</span>${cs(i,{host:1,a:'hr'})}${P.phase=='end'?`<button data-a="fin" data-i="${i}">Reveal ${T[i]}'s final suitcase</button>`:''}</div>
+<span> Green outline = approved, tap to open. Anything else stays locked.</span>${cs(i,{host:1,a:'hr'})}${P.phase=='end'&&(P.dealt||{})[i]===undefined?`<button data-a="fin" data-i="${i}">Reveal ${T[i]}'s final suitcase</button>`:''}${(P.dealt||{})[i]!==undefined?`<button data-a="rem" data-i="${i}">🎬 Reveal remaining suitcases for ${T[i]}</button>`:''}</div>
 <div class="pn"><h3>Banker for ${T[i]}</h3>Remaining: ${left(i).map(fmt).join(' · ')}<br>Offer ₹ <input id="of" type="number" value="${window.off||''}" oninput="off=this.value"> <button data-a="sug" data-i="${i}">Suggest offer</button> <button data-a="offer" data-i="${i}">Send offer</button> ${o?`<button class="bad" data-a="clr">Clear offer</button>`:''}</div>
 <div class="pn"><button data-a="csv">Export audit CSV</button> <button class="bad" data-a="rst">Reset game</button> <a href="#screen" target="_blank"><button>Open projector screen</button></a></div>`}
 function screenR(){let T=P.teams;if(!T)return A.innerHTML=hdr()+'<h1 style="text-align:center">Game starting soon…</h1>';
  let np=Math.ceil(T.length/6),p=P.turn>=0?Math.floor(P.turn/6):pg%np,ids=T.map((_,x)=>x).slice(p*6,p*6+6);
- A.innerHTML=hdr()+`<div class="sl"><div class="sg">${ids.map(x=>`<div class="tc ${P.turn==x?'act':''}"><h3>${T[x]}<small>${st(x)}</small></h3>${cs(x)}</div>`).join('')}</div><div style="padding:8px"><h3>${P.turn>=0?T[P.turn]:'Prizes'}</h3>${lad(P.turn)}${np>1?`<p>Page ${p+1}/${np}</p>`:''}</div></div>`}
+ A.innerHTML=hdr()+offOv()+`<div class="sl"><div class="sg">${ids.map(x=>`<div class="tc ${P.turn==x?'act':''}"><h3>${T[x]}<small>${st(x)}</small></h3>${cs(x)}</div>`).join('')}</div><div style="padding:8px"><h3>${P.turn>=0?T[P.turn]:'Prizes'}</h3>${lad(P.turn)}${np>1?`<p>Page ${p+1}/${np}</p>`:''}</div></div>`}
 function teamR(){let T=P.teams;
  if(!T||me===undefined||!T[me])return A.innerHTML=hdr()+(T?`<div class="pn"><h2>Select your team</h2><select onchange="sessionStorage.me=this.value;me=+this.value;render()"><option>--</option>${T.map((t,i)=>`<option value="${i}">${t}</option>`)}</select></div>`:'<div class="pn">Waiting for the host to start…</div>');
  let k=P.round+'-'+P.turn;if(k!=key){key=k;sel=[];swn=0;swm=0}
  let s=(P.sub||{})[me]||{},myT=P.turn==me&&(P.dealt||{})[me]===undefined,pick=P.phase=='pick'&&myT&&(P.mine||{})[me]===undefined,edit=P.phase=='play'&&myT&&(!s.st||s.st=='returned'),need=P.k-(swn?1:0);
  let msg=pick?'🎯 Your turn! Tap a suitcase to keep as yours.':edit?`Pick ${need} to eliminate (${sel.length} chosen)${swn?` · swapping in #${swn}`:''}${s.st=='returned'?' · host returned your choice, edit and resubmit':''}`:s.st=='submitted'?'⏳ Waiting for host approval…':s.st=='approved'?'✅ Approved — watch the host open them!':myT?'Waiting…':P.turn>=0?`${T[P.turn]} is playing`:'Waiting for the host';
  A.innerHTML=hdr()+`<div class="tv"><div class="own"><div class="tc ${myT?'act':''}"><h3>${T[me]}<small>${st(me)}</small></h3><p>${msg}</p>${cs(me,{sel:edit,a:pick?'pk':'tg'})}${edit?`<button data-a="swm">${swn?'Cancel swap':swm?'Tap a suitcase to swap in…':'Swap my docked suitcase'}</button><button data-a="sub">Submit</button>`:''}</div>${lad(me)}</div>
- <div class="opp">${T.map((t,x)=>x==me?'':`<div class="tc"><h3>${t}<small>${st(x)}</small></h3>${cs(x)}</div>`).join('')}</div></div>
- ${P.offer&&P.offer.t==me&&P.offer.st=='open'?`<div class="ov"><h2>📞 The Banker calls</h2><h1>${fmt(P.offer.amt)}</h1><p><button data-a="deal">DEAL</button> <button class="bad" data-a="nodeal">NO DEAL</button></p></div>`:''}`}
+ <div class="opp">${T.map((t,x)=>x==me?'':`<div class="tc"><h3>${t}<small>${st(x)}</small></h3>${cs(x,{mini:1})}</div>`).join('')}</div></div>
+ ${offOv()}`}
 // ---- actions ----
 const ACT={
  login:()=>{if($('e').value.trim().toLowerCase()=='yashbangani.ai@gmail.com'&&$('pw').value=='060925'){sessionStorage.ok='1';render()}else toast('Wrong email or passcode')},
@@ -106,7 +113,7 @@ const ACT={
   a.sort((x,y)=>x-y);let lay={};t.forEach((_,i)=>lay[i]=sh([...a]));
   sec.set({lay,log:[]}).then(()=>pub.set({phase:'pick',teams:t,amts:a,rounds:r,round:0,k:0,turn:-1,mine:{},opened:{},sub:{},dealt:{},fin:{},banner:P.banner||''})).then(()=>lg('-','START',t.join(',')+' | '+a.join(',')))},
  turn:i=>{selT=i;up({turn:i})},
- nr:()=>{if(P.phase=='play'&&P.round>=P.rounds){if(confirm('Go to the final reveal?'))up({phase:'end',turn:-1,sub:{}});return}
+ nr:()=>{if(P.phase=='play'&&P.round>=P.rounds){if(!roundDone())return toast('Some teams have not finished the last round');if(confirm('Go to the final reveal?'))up({phase:'end',turn:-1,sub:{}});return}
   let k=+prompt('How many suitcases will each team eliminate in this round?',P.k||2);if(!(k>0))return;up({phase:'play',round:P.round+1,k,turn:-1,sub:{}});lg('-','ROUND',(P.round+1)+' eliminate '+k)},
  pk:(i,n)=>{if(role!='team'||P.phase!='pick'||P.turn!=me||(P.mine||{})[me]!==undefined)return toast('Not your turn');up({['mine.'+me]:n});lg(P.teams[me],'PICK','suitcase '+n)},
  tg:(i,n)=>{let s=(P.sub||{})[me]||{};if(role!='team'||P.phase!='play'||P.turn!=me||(s.st&&s.st!='returned'))return toast('Not your turn / already submitted');
@@ -122,9 +129,12 @@ const ACT={
   let amt=S.lay[i][n-1];snd('drum');up({['opened.'+i+'.'+n]:amt,last:{t:i,no:n,amt,ts:Date.now()}});lg(P.teams[i],'OPEN','suitcase '+n+' = '+amt)},
  fin:i=>{let m=P.mine[i],amt=S.lay[i][m-1];up({['fin.'+i]:amt,['opened.'+i+'.'+m]:amt,last:{t:i,no:m,amt,ts:Date.now()}});lg(P.teams[i],'FINAL','suitcase '+m+' = '+amt)},
  sug:i=>{let l=left(i);window.off=Math.round(l.reduce((a,b)=>a+b,0)/l.length*(.5+.4*P.round/P.rounds)/100)*100;render()},
- offer:i=>{let v=+$('of').value;if(!(v>0))return toast('Enter an offer');up({offer:{t:i,amt:v,st:'open'}});lg(P.teams[i],'OFFER',v)},
+ offer:i=>{let v=+$('of').value;if(!(v>0))return toast('Enter an offer');up({offer:{t:i,amt:v,st:'open',ts:Date.now()}});lg(P.teams[i],'OFFER',v)},
  clr:()=>up({offer:DEL()}),
- deal:()=>{up({'offer.st':'deal',['dealt.'+me]:P.offer.amt});lg(P.teams[me],'DEAL',P.offer.amt)},
+ rem:async i=>{if((P.dealt||{})[i]===undefined)return;if(window.busy)return toast('Already revealing');let op=(P.opened||{})[i]||{},m=P.mine[i],ns=[];for(let n=1;n<=11;n++)if(op[n]===undefined&&n!=m)ns.push(n);if(op[m]===undefined)ns.push(m);
+  if(!confirm('Reveal all '+ns.length+' remaining suitcases of '+P.teams[i]+' one by one on the projector?'))return;window.busy=1;
+  for(const n of ns){let amt=S.lay[i][n-1];snd('drum');await new Promise(r=>setTimeout(r,1200));await up({['opened.'+i+'.'+n]:amt,last:{t:i,no:n,amt,ts:Date.now()}});lg(P.teams[i],'POST-DEAL REVEAL','suitcase '+n+' = '+amt);await new Promise(r=>setTimeout(r,4200))}window.busy=0},
+ deal:()=>{if(!confirm('Accept '+fmt(P.offer.amt)+' and leave the game? This is final.'))return;up({'offer.st':'deal',['dealt.'+me]:P.offer.amt});lg(P.teams[me],'DEAL',P.offer.amt)},
  nodeal:()=>{up({'offer.st':'nodeal'});lg(P.teams[me],'NO DEAL',P.offer.amt)},
  csv:()=>{let r=['Time,Team,Action,Detail',...(S.log||[]).map(l=>{let p=l.split('|');p[0]=new Date(+p[0]).toLocaleString();return p.map(x=>'"'+(x||'').replace(/"/g,'""')+'"').join(',')})];
   let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='suitcase_audit.csv';a.click()},
